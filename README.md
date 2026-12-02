@@ -1,4 +1,4 @@
-# Node.js Utility Library
+# Favie Utilities
 
 A lightweight and versatile utility library for Node.js and browser environments, providing a collection of helper functions for common tasks like type checking, file handling, caching, string manipulation, and more. This package is designed to simplify development with reusable, well-documented functions.
 
@@ -21,8 +21,33 @@ import * as utils from 'favie-utils';
 Or import specific functions:
 
 ```javascript
-import { isDefined, isEmpty, getThumbnail } from 'favie-utils';
+import { isBrowser, isDefined, isEmpty } from 'favie-utils';
 ```
+
+CommonJS uses the same package name:
+
+```javascript
+const { isBrowser } = require('favie-utils')
+```
+
+Vite and other bundlers that recognize the `browser` condition select the
+browser entry point automatically. TypeScript can select the matching browser
+types with `moduleResolution: "bundler"` and `customConditions: ["browser"]`.
+
+The browser entry point exports the shared utilities, including `fileToBase64`,
+`clearSelection`, and `logger`. In browsers, `logger` writes to the console,
+`bufferToStream` returns a Web `ReadableStream`, `base64ToFile` returns a
+`Uint8Array`, and `writeFile` resolves to `false`.
+
+The Node.js entry point also exports `__`, `sha256`, `getKey`, `encrypt`,
+`decrypt`, `xorEncrypt`, `xorDecrypt`, `downloadFile`, `downloadFileBuffer`,
+`bufferToFile`, `streamToFile`, and `getThumbnail`. Node.js CommonJS accepts a
+file path in `__` and returns a boolean from `writeFile`. Node.js ESM accepts
+a URL in `__` and resolves to `undefined` from `writeFile` after an attempted
+write.
+
+The published `favie-translations@1.0.7` declares `favie-utils@^1.0.71`.
+The local `favie-translations` source now declares `favie-utils@^2.0.8`.
 
 ## Features
 
@@ -62,7 +87,7 @@ import { isDefined, isEmpty, getThumbnail } from 'favie-utils';
 - `textToWords`: Converts text to an array of words, with optional strict trimming.
 - `trimChars`: Trims specified characters from the start and end of a string.
 
-### Cryptography
+### Cryptography (Node.js)
 - `sha256`: Computes the SHA-256 hash of a string.
 - `getKey`: Generates a 256-bit (32-byte) cryptographic key from a password using SHA-256 hash.
 - `encrypt`: Encrypts a UTF-8 string using AES-256-CBC with a password-derived key.
@@ -120,7 +145,7 @@ console.log(utils.getCleanObject(obj)); // { a: 1, c: 3 }
 console.log(utils.getObjectWithProperties(obj, ['a'])); // { a: 1 }
 ```
 
-### File Handling
+### File Handling (Node.js)
 ```javascript
 // Generate a thumbnail
 const buffer = await utils.getThumbnail('data:image/jpeg;base64,...', 100, 80);
@@ -140,8 +165,13 @@ console.log(result); // 'value'
 - `axios`: For file downloading.
 
 ## Requirements
-- Node.js >= 14.x
+- Node.js versions supported by sharp (18.17+, 20.3+, or 21+).
 - Browser support for modern JavaScript (ES Modules)
+
+## Building
+
+Run `npm ci`, then `npm run build` to regenerate the Node.js and browser entry
+points from `src/`. npm runs the build before packing or publishing.
 
 ## License
 MIT License

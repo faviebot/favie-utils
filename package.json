@@ -1,19 +1,38 @@
 {
   "name": "favie-utils",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "Utils for Favie",
   "type": "module",
   "main": "utils.js",
   "exports": {
     ".": {
-      "import": "./utils.js",
-      "require": "./utils.cjs",
-      "types": "./utils.d.ts"
+      "browser": {
+        "import": {
+          "types": "./utils.browser.d.ts",
+          "default": "./utils.browser.js"
+        },
+        "require": {
+          "types": "./utils.browser.d.cts",
+          "default": "./utils.browser.cjs"
+        },
+        "default": "./utils.browser.js"
+      },
+      "import": {
+        "types": "./utils.d.ts",
+        "default": "./utils.js"
+      },
+      "require": {
+        "types": "./utils.d.cts",
+        "default": "./utils.cjs"
+      },
+      "default": "./utils.js"
     }
   },
   "types": "./utils.d.ts",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest",
+    "build": "node scripts/build.js",
+    "prepack": "npm run build"
   },
   "author": "MxVY <dev@mxvy.pw>",
   "license": "MIT",
@@ -27,11 +46,25 @@
   "homepage": "https://github.com/faviebot/favie-utils#readme",
   "dependencies": {
     "axios": "^1.11.0",
-    "jimp": "^1.6.0",
     "sharp": "^0.34.2",
     "uuid": "^10.0.0"
   },
   "devDependencies": {
-    "vitest": "^3.1.4"
-  }
+    "vitest": "^3.1.4",
+    "esbuild": "0.25.5"
+  },
+  "browser": {
+    "./utils.js": "./utils.browser.js",
+    "./utils.cjs": "./utils.browser.cjs"
+  },
+  "files": [
+    "utils.js",
+    "utils.cjs",
+    "utils.browser.js",
+    "utils.browser.cjs",
+    "utils.d.ts",
+    "utils.d.cts",
+    "utils.browser.d.ts",
+    "utils.browser.d.cts"
+  ]
 }
