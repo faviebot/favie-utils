@@ -1,6 +1,6 @@
 {
   "name": "favie-utils",
-  "version": "2.0.8",
+  "version": "3.0.0",
   "description": "Utils for Favie",
   "type": "module",
   "main": "utils.js",
@@ -45,13 +45,13 @@
   },
   "homepage": "https://github.com/faviebot/favie-utils#readme",
   "dependencies": {
-    "axios": "^1.11.0",
-    "sharp": "^0.34.2",
-    "uuid": "^10.0.0"
+    "axios": "^1.21.1",
+    "sharp": "^0.35.6",
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
-    "vitest": "^3.1.4",
-    "esbuild": "0.25.5"
+    "esbuild": "0.28.2",
+    "vitest": "^5.1.2"
   },
   "browser": {
     "./utils.js": "./utils.browser.js",
@@ -66,5 +66,8 @@
     "utils.d.cts",
     "utils.browser.d.ts",
     "utils.browser.d.cts"
-  ]
+  ],
+  "engines": {
+    "node": ">=20.10.0"
+  }
 }

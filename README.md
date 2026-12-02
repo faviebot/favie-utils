@@ -165,12 +165,12 @@ console.log(result); // 'value'
 - `axios`: For file downloading.
 
 ## Requirements
-- Node.js versions supported by sharp (18.17+, 20.3+, or 21+).
+- Node.js 20.10.0 or newer. The sharp ESM entry point uses JSON import attributes.
 - Browser support for modern JavaScript (ES Modules)
 
 ## Building
 
-Run `npm ci`, then `npm run build` to regenerate the Node.js and browser entry
+Use Node.js 24 for development and tests. Run `npm ci`, then `npm run build` to regenerate the Node.js and browser entry
 points from `src/`. npm runs the build before packing or publishing.
 
 ## License
